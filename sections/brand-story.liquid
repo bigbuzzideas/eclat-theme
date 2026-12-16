@@ -1,0 +1,29 @@
+<section class="sec sec-story">
+  <div class="story">
+    <div class="story-media reveal">
+      {%- if section.settings.image -%}
+        <img src="{{ section.settings.image | image_url: width: 1400 }}" alt="{{ section.settings.image.alt | default: 'The ECLAT collection' | escape }}" loading="lazy">
+      {%- else -%}
+        <img src="{{ 'brand-lineup.jpg' | asset_url }}" alt="The ECLAT collection" loading="lazy" width="1400" height="1400">
+      {%- endif -%}
+    </div>
+    <div class="story-copy reveal">
+      <h2>{{ section.settings.heading | escape }}</h2>
+      <div class="story-text">{{ section.settings.text | newline_to_br }}</div>
+      {% if section.settings.link_label != blank %}<a class="btn-line" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.link_label | escape }}</a>{% endif %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Brand story",
+  "settings": [
+    {"type": "text", "id": "heading", "label": "Heading", "default": "Our Brand Story"},
+    {"type": "textarea", "id": "text", "label": "Story", "default": "Eclat is the French word for brilliance. It is the quiet light of healthy skin, and it is what we make skincare for.\n\nEvery formula is built around a few well-understood actives and a barrier-first approach, so results come without harshness. Each one is made under Good Manufacturing Practice and is Halal certified.\n\nFive products. One simple ritual. Skin that catches the light."},
+    {"type": "image_picker", "id": "image", "label": "Image", "info": "Leave empty to use the collection image that comes with the theme."},
+    {"type": "text", "id": "link_label", "label": "Button text", "default": "Explore the collection"},
+    {"type": "url", "id": "link", "label": "Button link"}
+  ],
+  "presets": [{"name": "Brand story"}]
+}
+{% endschema %}

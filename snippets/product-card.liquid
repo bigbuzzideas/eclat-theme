@@ -1,0 +1,29 @@
+{%- capture kind %}{% render 'product-kind', product: product %}{% endcapture -%}
+{%- assign kind = kind | strip -%}
+{%- assign v = product.selected_or_first_available_variant -%}
+<article class="card reveal{% if kind != blank %} k-{{ kind }}{% endif %}">
+  <a class="card-media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+    {% render 'fx' %}
+    {%- if kind != blank -%}
+      {%- assign file = 'eclat-' | append: kind | append: '.webp' -%}
+      <span class="card-3d" data-box="{{ kind }}" data-img="{{ file | asset_url }}"></span>
+    {%- elsif product.featured_image -%}
+      <img src="{{ product.featured_image | image_url: width: 700 }}" alt="{{ product.featured_image.alt | escape }}" loading="lazy">
+    {%- else -%}
+      <span class="card-empty">E</span>
+    {%- endif -%}
+  </a>
+  <h3><a href="{{ product.url }}">{{ product.title }}</a></h3>
+  <p class="price">
+    {%- if product.price_varies %}From {% endif -%}
+    {{ product.price | money }}
+    {%- if product.compare_at_price > product.price %} <s>{{ product.compare_at_price | money }}</s>{% endif -%}
+  </p>
+  {%- if product.available == false -%}
+    <button class="btn-line" disabled>{{ settings.label_soldout | default: 'Sold out' | escape }}</button>
+  {%- elsif product.has_only_default_variant -%}
+    <button type="button" class="btn-line" data-add="{{ v.id }}">{{ settings.label_add | default: 'Add to cart' | escape }}</button>
+  {%- else -%}
+    <a class="btn-line" href="{{ product.url }}">{{ settings.label_options | default: 'Choose options' | escape }}</a>
+  {%- endif -%}
+</article>

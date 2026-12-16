@@ -1,0 +1,42 @@
+<section class="sec sec-science" data-science>
+  <header class="sec-head reveal">
+    <h2>{{ section.settings.heading | escape }}</h2>
+    {% if section.settings.sub != blank %}<p>{{ section.settings.sub | escape }}</p>{% endif %}
+  </header>
+  {%- if section.blocks.size > 0 -%}
+  <div class="sci reveal">
+    <ul class="sci-list" role="tablist" aria-label="Ingredients" aria-orientation="vertical">
+      {%- for block in section.blocks -%}
+        <li><button type="button" role="tab" id="st-{{ block.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="sp-{{ block.id }}" data-tab="{{ forloop.index0 }}" {{ block.shopify_attributes }}>{{ block.settings.name | escape }}</button></li>
+      {%- endfor -%}
+    </ul>
+    <div class="sci-panels">
+      {%- for block in section.blocks -%}
+        <div class="sci-panel" role="tabpanel" id="sp-{{ block.id }}" aria-labelledby="st-{{ block.id }}" data-panel="{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
+          <h3>{{ block.settings.name | escape }}</h3>
+          <p class="sci-text">{{ block.settings.text | escape }}</p>
+          {% if block.settings.found != blank %}<p class="sci-found">Found in {{ block.settings.found | escape }}</p>{% endif %}
+        </div>
+      {%- endfor -%}
+      <svg class="sci-mol" viewBox="0 0 200 200" aria-hidden="true"><g><circle cx="100" cy="100" r="86"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="30"/><path d="M100 14v172M14 100h172M39 39l122 122M161 39L39 161"/></g><circle class="d" cx="100" cy="14" r="4"/><circle class="d e" cx="186" cy="100" r="3"/><circle class="d f" cx="39" cy="161" r="3.500"/></svg>
+    </div>
+  </div>
+  {%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "Science behind the glow",
+  "settings": [
+    {"type": "text", "id": "heading", "label": "Heading", "default": "The Science Behind the Glow"},
+    {"type": "text", "id": "sub", "label": "Short line", "default": "Well-studied actives, chosen for what they do for your skin."}
+  ],
+  "blocks": [
+    {"type": "ingredient", "name": "Ingredient", "limit": 10, "settings": [
+      {"type": "text", "id": "name", "label": "Ingredient", "default": "Salicylic acid"},
+      {"type": "textarea", "id": "text", "label": "What it does"},
+      {"type": "text", "id": "found", "label": "Found in"}
+    ]}
+  ],
+  "presets": [{"name": "Science behind the glow"}]
+}
+{% endschema %}

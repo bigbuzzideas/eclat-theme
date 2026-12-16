@@ -1,0 +1,6 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ shop.name }} gift card</title>{{ 'theme.css' | asset_url | stylesheet_tag }}{{ content_for_header }}</head>
+<body><div class="banner tall"><h1>{{ shop.name }} gift card</h1><p>Balance: {{ gift_card.balance | money }}</p><p><b>{{ gift_card.code | format_code }}</b></p><p><a class="btn" href="{{ shop.url }}">Start shopping</a></p></div></body>
+</html>

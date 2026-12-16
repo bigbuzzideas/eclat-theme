@@ -1,0 +1,14 @@
+{%- assign seen = ',' -%}{%- assign first = true -%}
+<script type="application/json" id="eclat-map">{
+{%- for product in collections.all.products limit: 100 -%}
+  {%- capture k -%}{% render 'product-kind', product: product %}{%- endcapture -%}
+  {%- assign k = k | strip -%}
+  {%- assign needle = ',' | append: k | append: ',' -%}
+  {%- if k != blank -%}{%- unless seen contains needle -%}
+    {%- assign seen = seen | append: k | append: ',' -%}
+    {%- assign v = product.selected_or_first_available_variant -%}
+    {%- unless first -%},{%- endunless -%}{%- assign first = false -%}
+    {{ k | json }}:{"title":{{ product.title | json }},"url":{{ product.url | json }},"id":{{ v.id }},"price":{{ v.price | money | strip_html | json }},"available":{{ v.available }}}
+  {%- endunless -%}{%- endif -%}
+{%- endfor -%}
+}</script>

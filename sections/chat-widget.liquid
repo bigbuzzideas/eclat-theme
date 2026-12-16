@@ -1,0 +1,24 @@
+{%- assign wa = settings.chat_whatsapp | replace: '+', '' | replace: ' ', '' | replace: '-', '' -%}
+{%- if wa != blank or settings.chat_instagram != blank or settings.chat_messenger != blank or settings.chat_email != blank -%}
+<div class="chat" data-chat>
+  <div class="chat-panel" id="chat-panel" role="dialog" aria-label="Chat with us" hidden>
+    <div class="chat-top">
+      <span class="chat-dot" aria-hidden="true"></span>
+      <div><b>{{ shop.name | escape }}</b><small>{{ settings.chat_status | escape }}</small></div>
+      <button type="button" class="chat-x" data-chat-close aria-label="Close chat">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <p class="chat-hi">{{ settings.chat_greeting | escape }}</p>
+    <p class="chat-sub">{{ settings.chat_sub | escape }}</p>
+    <ul class="chat-links">
+      {%- if wa != blank -%}<li><a href="https://wa.me/{{ wa }}" target="_blank" rel="noopener">{% render 'icon', name: 'whatsapp' %}<span>WhatsApp</span></a></li>{%- endif -%}
+      {%- if settings.chat_instagram != blank -%}<li><a href="{{ settings.chat_instagram }}" target="_blank" rel="noopener">{% render 'icon', name: 'instagram' %}<span>Instagram</span></a></li>{%- endif -%}
+      {%- if settings.chat_messenger != blank -%}<li><a href="{{ settings.chat_messenger }}" target="_blank" rel="noopener">{% render 'icon', name: 'messenger' %}<span>Messenger</span></a></li>{%- endif -%}
+      {%- if settings.chat_email != blank -%}<li><a href="mailto:{{ settings.chat_email }}">{% render 'icon', name: 'mail' %}<span>Email</span></a></li>{%- endif -%}
+    </ul>
+  </div>
+  <button type="button" class="chat-btn" data-chat-toggle aria-expanded="false" aria-controls="chat-panel" aria-label="Chat with us">{% render 'icon', name: 'chat' %}</button>
+</div>
+{%- endif -%}
+{% schema %}
+{"name": "Chat button", "settings": [{"type": "paragraph", "content": "Set the links in Theme settings, Chat button."}]}
+{% endschema %}

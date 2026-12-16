@@ -1,0 +1,128 @@
+<footer class="site-foot">
+  <div class="foot-news">
+    <div class="reveal">
+      <h2>{{ section.settings.heading | escape }}</h2>
+      <p>{{ section.settings.about | escape }}</p>
+    </div>
+    {% form 'customer', class: 'news reveal' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <label class="vh" for="news-email">Email</label>
+      <input id="news-email" type="email" name="contact[email]" placeholder="{{ section.settings.placeholder | escape }}" required autocomplete="email">
+      <button type="submit" class="btn-line light">{{ section.settings.button_label | escape }}</button>
+      {% if form.posted_successfully? %}<p role="status">{{ section.settings.success | escape }}</p>{% endif %}
+      {{ form.errors | default_errors }}
+    {% endform %}
+  </div>
+  <div class="foot-grid">
+    <div class="foot-brand reveal">
+      <a class="foot-logo" href="{{ routes.root_url }}">{% render 'logo-mark' %}</a>
+      <ul class="social" aria-label="Social media">
+        {%- if settings.social_instagram != blank -%}<li><a href="{{ settings.social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram">{% render 'icon', name: 'instagram' %}</a></li>{%- endif -%}
+        {%- if settings.social_facebook != blank -%}<li><a href="{{ settings.social_facebook }}" target="_blank" rel="noopener" aria-label="Facebook">{% render 'icon', name: 'facebook' %}</a></li>{%- endif -%}
+        {%- if settings.social_tiktok != blank -%}<li><a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener" aria-label="TikTok">{% render 'icon', name: 'tiktok' %}</a></li>{%- endif -%}
+        {%- if settings.social_youtube != blank -%}<li><a href="{{ settings.social_youtube }}" target="_blank" rel="noopener" aria-label="YouTube">{% render 'icon', name: 'youtube' %}</a></li>{%- endif -%}
+      </ul>
+    </div>
+    <nav class="reveal" aria-label="Shop">
+      <h3>{{ section.settings.shop_heading | escape }}</h3>
+      <a href="{{ routes.all_products_collection_url }}">{{ section.settings.all_label | escape }}</a>
+      {% for link in linklists[section.settings.menu].links %}<a href="{{ link.url }}">{{ link.title }}</a>{% endfor %}
+    </nav>
+    <nav class="reveal" aria-label="Policies">
+      <h3>{{ section.settings.policies_heading | escape }}</h3>
+      {%- for policy in shop.policies -%}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{%- endfor -%}
+      {%- if shop.policies.size == 0 -%}<a href="{{ routes.root_url }}policies/privacy-policy">Privacy policy</a><a href="{{ routes.root_url }}policies/refund-policy">Refund policy</a><a href="{{ routes.root_url }}policies/shipping-policy">Shipping policy</a><a href="{{ routes.root_url }}policies/terms-of-service">Terms of service</a>{%- endif -%}
+    </nav>
+    <div class="reveal">
+      <h3>{{ section.settings.contact_heading | escape }}</h3>
+      {% if section.settings.email != blank %}<a href="mailto:{{ section.settings.email }}">{{ section.settings.email | escape }}</a>{% endif %}
+      <a href="{{ routes.root_url }}pages/contact">{{ section.settings.contact_label | escape }}</a>
+    </div>
+  </div>
+  <p class="legal">&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. {{ section.settings.legal | escape }}</p>
+</footer>
+{% schema %}
+{
+ "name": "Footer",
+ "settings": [
+  {
+   "type": "text",
+   "id": "heading",
+   "label": "Heading",
+   "default": "Stay in the glow"
+  },
+  {
+   "type": "textarea",
+   "id": "about",
+   "label": "Short text",
+   "default": "New products and skincare notes, straight to your inbox."
+  },
+  {
+   "type": "link_list",
+   "id": "menu",
+   "label": "Menu",
+   "default": "footer"
+  },
+  {
+   "type": "text",
+   "id": "shop_heading",
+   "label": "Shop column heading",
+   "default": "Shop"
+  },
+  {
+   "type": "text",
+   "id": "all_label",
+   "label": "All products link text",
+   "default": "All products"
+  },
+  {
+   "type": "text",
+   "id": "policies_heading",
+   "label": "Policies column heading",
+   "default": "Policies"
+  },
+  {
+   "type": "text",
+   "id": "contact_heading",
+   "label": "Contact column heading",
+   "default": "Contact"
+  },
+  {
+   "type": "text",
+   "id": "contact_label",
+   "label": "Contact page link text",
+   "default": "Contact us"
+  },
+  {
+   "type": "text",
+   "id": "button_label",
+   "label": "Subscribe button text",
+   "default": "Subscribe"
+  },
+  {
+   "type": "text",
+   "id": "placeholder",
+   "label": "Email field hint",
+   "default": "Your email address"
+  },
+  {
+   "type": "text",
+   "id": "success",
+   "label": "Subscribed message",
+   "default": "You are subscribed."
+  },
+  {
+   "type": "text",
+   "id": "legal",
+   "label": "Bottom line",
+   "default": "Manufactured by SM Labs Pvt Ltd."
+  },
+  {
+   "type": "text",
+   "id": "email",
+   "label": "Contact email",
+   "default": "support@eclatskinglam.com"
+  }
+ ]
+}
+{% endschema %}

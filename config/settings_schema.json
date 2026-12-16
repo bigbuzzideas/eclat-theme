@@ -1,0 +1,113 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Eclat Glow",
+    "theme_version": "2.0.0",
+    "theme_author": "Eclat Skin Glam",
+    "theme_documentation_url": "https://eclatskinglam.com",
+    "theme_support_url": "https://eclatskinglam.com"
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Shown in the footer and Instagram section"
+      },
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram page link"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook page link"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok",
+        "label": "TikTok link"
+      },
+      {
+        "type": "url",
+        "id": "social_youtube",
+        "label": "YouTube link"
+      }
+    ]
+  },
+  {
+    "name": "Button labels",
+    "settings": [
+      {
+        "type": "text",
+        "id": "label_add",
+        "label": "Add to cart",
+        "default": "Add to cart"
+      },
+      {
+        "type": "text",
+        "id": "label_soldout",
+        "label": "Sold out",
+        "default": "Sold out"
+      },
+      {
+        "type": "text",
+        "id": "label_options",
+        "label": "Choose options",
+        "default": "Choose options"
+      }
+    ]
+  },
+  {
+    "name": "Chat button",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "The round chat button in the corner. It stays hidden until you add at least one link."
+      },
+      {
+        "type": "text",
+        "id": "chat_whatsapp",
+        "label": "WhatsApp number",
+        "info": "Digits only, with country code. Example: 923001234567"
+      },
+      {
+        "type": "url",
+        "id": "chat_instagram",
+        "label": "Instagram message link",
+        "info": "Example: https://ig.me/m/yourhandle"
+      },
+      {
+        "type": "url",
+        "id": "chat_messenger",
+        "label": "Messenger link",
+        "info": "Example: https://m.me/yourpage"
+      },
+      {
+        "type": "text",
+        "id": "chat_email",
+        "label": "Email address",
+        "default": "support@eclatskinglam.com"
+      },
+      {
+        "type": "text",
+        "id": "chat_greeting",
+        "label": "Greeting",
+        "default": "Hi there! How can we help with your skin today?"
+      },
+      {
+        "type": "text",
+        "id": "chat_status",
+        "label": "Status line under the name",
+        "default": "Replies as soon as we can"
+      },
+      {
+        "type": "text",
+        "id": "chat_sub",
+        "label": "Line above the links",
+        "default": "Chat with us on"
+      }
+    ]
+  }
+]

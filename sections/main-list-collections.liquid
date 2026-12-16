@@ -1,0 +1,9 @@
+<div class="banner"><h1>Collections</h1></div>
+<div class="wrap"><div class="grid">
+  {% for c in collections %}
+    <article class="card reveal"><a class="card-media" href="{{ c.url }}">{% if c.image %}<img src="{{ c.image | image_url: width: 700 }}" alt="">{% else %}<span class="card-empty">E</span>{% endif %}</a><h3><a href="{{ c.url }}">{{ c.title }}</a></h3></article>
+  {% endfor %}
+</div></div>
+{% schema %}
+{"name": "Collections list", "settings": []}
+{% endschema %}
