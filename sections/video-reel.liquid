@@ -1,0 +1,64 @@
+<section class="sec sec-reel">
+  {%- assign sample = false -%}
+  {%- if section.blocks.size == 0 and request.design_mode -%}{%- assign sample = true -%}{%- endif -%}
+  {%- if section.blocks.size > 0 or sample -%}
+  <header class="sec-head reveal">
+    <h2>{{ section.settings.heading | escape }}</h2>
+    {% if section.settings.sub != blank %}<p>{{ section.settings.sub | escape }}</p>{% endif %}
+  </header>
+  {%- if sample -%}<p class="sample-note">No videos yet. Click Add block, then Video, to add your first reel. Visitors do not see this section until a video is added.</p>{%- endif -%}
+  <div class="rail-wrap">
+    <div class="rail reel" data-rail tabindex="0" aria-label="Videos">
+      {%- for block in section.blocks -%}
+        {%- assign p = block.settings.product -%}
+        {%- assign v = p.selected_or_first_available_variant -%}
+        <div class="vcard" {{ block.shopify_attributes }}>
+          <div class="vc-media">
+            {%- if block.settings.video -%}
+              <video muted loop playsinline preload="metadata" data-reel {% if block.settings.video.preview_image %}poster="{{ block.settings.video.preview_image | image_url: width: 700 }}"{% endif %}>
+                {%- for src in block.settings.video.sources -%}<source src="{{ src.url }}" type="{{ src.mime_type }}">{%- endfor -%}
+              </video>
+            {%- elsif block.settings.video_url != blank -%}
+              <video muted loop playsinline preload="metadata" data-reel src="{{ block.settings.video_url }}"{% if block.settings.image %} poster="{{ block.settings.image | image_url: width: 700 }}"{% endif %}></video>
+            {%- elsif block.settings.image -%}
+              <img src="{{ block.settings.image | image_url: width: 700 }}" alt="{{ block.settings.image.alt | escape }}" loading="lazy">
+            {%- endif -%}
+            <button type="button" class="vc-sound" data-sound aria-label="Turn sound on" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 9c1.500 1.800 1.500 4.200 0 6M18.500 6.500c3 3.200 3 7.800 0 11"/><path class="off" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+          </div>
+          {%- if p != blank -%}
+          <div class="vc-prod">
+            <a class="vc-thumb" href="{{ p.url }}" tabindex="-1" aria-hidden="true">{% if p.featured_image %}<img src="{{ p.featured_image | image_url: width: 160 }}" alt="" loading="lazy">{% endif %}</a>
+            <div class="vc-info">
+              <a href="{{ p.url }}">{{ p.title | escape }}</a>
+              <span>{{ v.price | money }}</span>
+            </div>
+            {%- if v.available -%}<button type="button" class="btn-line" data-add="{{ v.id }}">{{ settings.label_add | default: 'Add to cart' | escape }}</button>{%- else -%}<a class="btn-line" href="{{ p.url }}">{{ settings.label_options | default: 'View' | escape }}</a>{%- endif -%}
+          </div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+      {%- if sample -%}{%- for i in (1..4) -%}<div class="vcard is-sample"><div class="vc-media"><span>Video {{ i }}</span></div></div>{%- endfor -%}{%- endif -%}
+    </div>
+    <button type="button" class="rail-btn prev" data-rail-prev aria-label="Previous videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="rail-btn next" data-rail-next aria-label="Next videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  {%- endif -%}
+</section>
+{% schema %}
+{
+ "name": "Video reel",
+ "settings": [
+  {"type": "text", "id": "heading", "label": "Heading", "default": "Loved by our community"},
+  {"type": "text", "id": "sub", "label": "Short line", "default": "Watch real routines, then add them to your bag."}
+ ],
+ "blocks": [
+  {"type": "video", "name": "Video", "settings": [
+   {"type": "video", "id": "video", "label": "Video file", "info": "Upload in Shopify, a tall 9:16 video works best."},
+   {"type": "url", "id": "video_url", "label": "Or a direct .mp4 link"},
+   {"type": "image_picker", "id": "image", "label": "Cover image"},
+   {"type": "product", "id": "product", "label": "Product shown under the video"}
+  ]}
+ ],
+ "presets": [{"name": "Video reel"}]
+}
+{% endschema %}

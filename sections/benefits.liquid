@@ -1,0 +1,115 @@
+<section class="sec sec-benefits">
+  {%- if section.settings.heading != blank -%}<header class="sec-head reveal"><h2>{{ section.settings.heading | escape }}</h2></header>{%- endif -%}
+  <ul class="benefits reveal">
+    {%- for block in section.blocks -%}
+      <li {{ block.shopify_attributes }}>
+        <span class="b-icon{% if block.settings.crossed %} crossed{% endif %}">{% if block.settings.icon != 'none' %}{% render 'icon', name: block.settings.icon %}{% else %}<b>{{ block.settings.symbol | escape }}</b>{% endif %}</span>
+        <p>{{ block.settings.label | escape }}</p>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+{% schema %}
+{
+ "name": "Benefits strip",
+ "settings": [
+  {
+   "type": "text",
+   "id": "heading",
+   "label": "Heading (optional)",
+   "default": ""
+  }
+ ],
+ "blocks": [
+  {
+   "type": "benefit",
+   "name": "Benefit",
+   "settings": [
+    {
+     "type": "select",
+     "id": "icon",
+     "label": "Icon",
+     "default": "leaf",
+     "options": [
+      {
+       "value": "none",
+       "label": "Text symbol instead"
+      },
+      {
+       "value": "rabbit",
+       "label": "Rabbit"
+      },
+      {
+       "value": "drop",
+       "label": "Drop"
+      },
+      {
+       "value": "molecule",
+       "label": "Molecule"
+      },
+      {
+       "value": "ph",
+       "label": "pH"
+      },
+      {
+       "value": "spray",
+       "label": "Spray"
+      },
+      {
+       "value": "bottle",
+       "label": "Bottle"
+      },
+      {
+       "value": "leaf",
+       "label": "Leaf"
+      },
+      {
+       "value": "heart",
+       "label": "Heart"
+      },
+      {
+       "value": "sun",
+       "label": "Sun"
+      },
+      {
+       "value": "flag",
+       "label": "Flag"
+      },
+      {
+       "value": "halal",
+       "label": "Seal"
+      },
+      {
+       "value": "gmp",
+       "label": "Shield"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "symbol",
+     "label": "Text symbol (when no icon)",
+     "default": "pH"
+    },
+    {
+     "type": "checkbox",
+     "id": "crossed",
+     "label": "Cross the icon out (for 'free from' claims)",
+     "default": false
+    },
+    {
+     "type": "text",
+     "id": "label",
+     "label": "Label",
+     "default": "Paraben free"
+    }
+   ]
+  }
+ ],
+ "presets": [
+  {
+   "name": "Benefits strip"
+  }
+ ]
+}
+{% endschema %}

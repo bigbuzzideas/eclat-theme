@@ -1,0 +1,25 @@
+<div class="banner">
+  <h1>Search</h1>
+  <form action="{{ routes.search_url }}" class="news">
+    <input type="hidden" name="type" value="product">
+    <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search products" aria-label="Search products">
+    <button class="btn">Search</button>
+  </form>
+</div>
+<div class="wrap">
+  {% if search.performed %}
+    {% paginate search.results by 12 %}
+      <div class="grid">
+        {% for item in search.results %}
+          {% if item.object_type == 'product' %}{% render 'product-card', product: item %}{% else %}<p><a href="{{ item.url }}">{{ item.title }}</a></p>{% endif %}
+        {% else %}
+          <p>No results for "{{ search.terms | escape }}". Try a product name or an ingredient.</p>
+        {% endfor %}
+      </div>
+      <div class="pages">{{ paginate | default_pagination }}</div>
+    {% endpaginate %}
+  {% endif %}
+</div>
+{% schema %}
+{"name": "Search", "settings": []}
+{% endschema %}

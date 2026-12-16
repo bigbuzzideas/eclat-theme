@@ -1,0 +1,8 @@
+/* 3D packaging primitives */
+.ecl-box{position:relative;transform-style:preserve-3d;display:block}
+.ecl-face{position:absolute;display:block;background-repeat:no-repeat;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ecl-face i{position:absolute;inset:0;background:#2a1a08;opacity:0}
+.ecl-bottle{position:relative;transform-style:preserve-3d}
+.ecl-strip{position:absolute;top:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background-repeat:no-repeat}
+.ecl-strip i{position:absolute;inset:0;background:#2a1a08}
+.ecl-flat{position:absolute;left:50%;transform:translateX(-50%);display:block}

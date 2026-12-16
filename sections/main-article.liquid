@@ -1,0 +1,5 @@
+<div class="banner"><h1>{{ article.title }}</h1><p>{{ article.published_at | date: '%d %B %Y' }}</p></div>
+<div class="wrap narrow"><div class="rte">{{ article.content }}</div></div>
+{% schema %}
+{"name": "Blog post", "settings": []}
+{% endschema %}

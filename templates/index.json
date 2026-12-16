@@ -1,0 +1,238 @@
+{
+  "sections": {
+    "hero": {
+      "type": "home-hero",
+      "blocks": {
+        "s1": {
+          "type": "scene",
+          "settings": {
+            "duration": 8,
+            "headline": "Elegance begins with your skin",
+            "subline": "Luxury skin care"
+          }
+        },
+        "s2": {
+          "type": "slide",
+          "settings": {
+            "art": "1",
+            "heading": "Cleanse. Tone. Treat.",
+            "subline": "The ECLAT ritual",
+            "cta_label": "Shop the ritual",
+            "text_color": "#f4ede2",
+            "bg_color": "#1b1410"
+          }
+        },
+        "s3": {
+          "type": "slide",
+          "settings": {
+            "art": "2",
+            "heading": "A brighter tone, daily",
+            "subline": "Gluta Vitamin C Serum",
+            "cta_label": "Discover the serum",
+            "text_color": "#2a1d12",
+            "bg_color": "#ecdec8"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "autoplay": true
+      }
+    },
+    "best": {
+      "type": "bestsellers",
+      "settings": {}
+    },
+    "ritual": {
+      "type": "skin-ritual",
+      "blocks": {
+        "r1": {
+          "type": "routine",
+          "settings": {
+            "label": "Oily or blemish-prone",
+            "step_1": "gel",
+            "step_2": "glycolic",
+            "step_3": "serum",
+            "note": "The cleanser and toner both exfoliate, so start the toner 2 evenings a week. Wear SPF every morning, and stop if your skin feels irritated."
+          }
+        },
+        "r2": {
+          "type": "routine",
+          "settings": {
+            "label": "Dry or sensitive",
+            "step_1": "hydrating",
+            "step_2": "peptide",
+            "step_3": "serum",
+            "note": "Add the serum if dullness or uneven tone is a concern. Patch test first, and wear SPF every morning."
+          }
+        },
+        "r3": {
+          "type": "routine",
+          "settings": {
+            "label": "Normal",
+            "step_1": "hydrating",
+            "step_2": "glycolic",
+            "step_3": "serum",
+            "note": "Use the glycolic toner in the evening to start, and wear SPF every morning."
+          }
+        },
+        "r4": {
+          "type": "routine",
+          "settings": {
+            "label": "Dull or uneven tone",
+            "step_1": "gel",
+            "step_2": "glycolic",
+            "step_3": "serum",
+            "note": "Start the toner 2 evenings a week, and wear SPF every morning. If your skin runs dry, swap in the Hydrating Cleanser."
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "settings": {}
+    },
+    "science": {
+      "type": "science",
+      "blocks": {
+        "i1": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Salicylic acid",
+            "text": "An oil-soluble BHA that clears pore congestion, targets breakout-prone areas and smooths skin texture.",
+            "found": "Gel-to-Foam Face Cleanser"
+          }
+        },
+        "i2": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Glycolic acid",
+            "text": "Dissolves dull surface cells to visibly smooth texture and boost luminosity. The toner pairs 7% glycolic acid with cica and colloidal oatmeal so skin is resurfaced without being stripped.",
+            "found": "Daily Glow Glycolic Acid Toner"
+          }
+        },
+        "i3": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Niacinamide",
+            "text": "Balances oil production, reinforces the natural moisture barrier and refines the look of pores.",
+            "found": "Gel-to-Foam Face Cleanser, Hydrating Face Cleanser, Milky Peptide Toner"
+          }
+        },
+        "i4": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Glutathione",
+            "text": "A master antioxidant that targets hyperpigmentation, neutralizes free-radical stress and promotes a clearer, more even complexion.",
+            "found": "Gluta Vitamin C Serum"
+          }
+        },
+        "i5": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Vitamin C",
+            "text": "Brightens dull skin tone, fades sun spots and post-acne marks, and supports firmer-looking skin.",
+            "found": "Gluta Vitamin C Serum"
+          }
+        },
+        "i6": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Hyaluronic acid",
+            "text": "Provides up to 24 hours of continuous hydration, leaving skin soft and plump.",
+            "found": "Milky Peptide Toner"
+          }
+        },
+        "i7": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Peptides",
+            "text": "Support firmer, smoother-looking skin, while milk proteins help form a nourishing barrier that locks in hydration.",
+            "found": "Milky Peptide Toner"
+          }
+        },
+        "i8": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Centella asiatica",
+            "text": "Calms redness, soothes skin on contact and helps it recover after blemishes.",
+            "found": "Gel-to-Foam Face Cleanser, Daily Glow Glycolic Acid Toner"
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5",
+        "i6",
+        "i7",
+        "i8"
+      ],
+      "settings": {}
+    },
+    "story": {
+      "type": "brand-story",
+      "settings": {
+        "text": "Eclat is the French word for brilliance. It is the quiet light of healthy skin, and it is what we make skincare for.\n\nEvery formula is built around a few well-understood actives and a barrier-first approach, so results come without harshness. Each one is made under Good Manufacturing Practice and is Halal certified.\n\nFive products. One simple ritual. Skin that catches the light."
+      }
+    },
+    "quality": {
+      "type": "quality",
+      "blocks": {
+        "q2": {
+          "type": "standard",
+          "settings": {
+            "icon": "halal",
+            "title": "Halal certified",
+            "text": "Certified Halal, so you can use every formula with confidence."
+          }
+        },
+        "q3": {
+          "type": "standard",
+          "settings": {
+            "icon": "gmp",
+            "title": "GMP certified",
+            "text": "Produced to Good Manufacturing Practice standards, batch after batch."
+          }
+        }
+      },
+      "block_order": [
+        "q2",
+        "q3"
+      ],
+      "settings": {}
+    },
+    "journal": {
+      "type": "journal",
+      "settings": {}
+    },
+    "insta": {
+      "type": "instagram",
+      "settings": {}
+    },
+    "reel": {
+      "type": "video-reel",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "best",
+    "reel",
+    "ritual",
+    "science",
+    "story",
+    "quality",
+    "journal",
+    "insta"
+  ]
+}

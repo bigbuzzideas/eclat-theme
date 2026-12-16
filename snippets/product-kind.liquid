@@ -1,0 +1,14 @@
+{%- comment -%} Which packaging artwork matches this product. Metafield custom.packaging wins. {%- endcomment -%}
+{%- assign kind = product.metafields.custom.packaging.value | downcase | strip -%}
+{%- if kind == blank -%}
+  {%- assign t = product.title | downcase -%}
+  {%- if t contains 'glycolic' -%}
+    {%- if t contains 'toner' or t contains 'acid' -%}{%- assign kind = 'glycolic' -%}{%- endif -%}
+  {%- elsif t contains 'gel' and t contains 'foam' -%}{%- assign kind = 'gel' -%}
+  {%- elsif t contains 'serum' -%}
+    {%- if t contains 'gluta' or t contains 'whitening' -%}{%- assign kind = 'serum' -%}{%- endif -%}
+  {%- elsif t contains 'hydrating' and t contains 'cleanser' -%}{%- assign kind = 'hydrating' -%}
+  {%- elsif t contains 'peptide' and t contains 'toner' -%}{%- assign kind = 'peptide' -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if kind == 'glycolic' or kind == 'gel' or kind == 'serum' or kind == 'hydrating' or kind == 'peptide' -%}{{ kind }}{%- endif -%}

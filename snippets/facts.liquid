@@ -1,0 +1,16 @@
+{%- comment -%} Turns lines like "Name: explanation" into a list with the name in bold. {%- endcomment -%}
+{%- assign lines = text | newline_to_br | split: '<br />' -%}
+<ul class="facts">
+{%- for raw in lines -%}
+  {%- assign line = raw | strip -%}
+  {%- if line != blank -%}
+    {%- assign parts = line | split: ': ' -%}
+    {%- assign label = parts[0] -%}
+    {%- if parts.size > 1 and label.size < 60 -%}
+      <li><b>{{ label | escape }}</b> {{ line | remove_first: label | remove_first: ': ' | escape }}</li>
+    {%- else -%}
+      <li>{{ line | escape }}</li>
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+</ul>

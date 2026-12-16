@@ -1,0 +1,226 @@
+<section class="hs" data-slider data-auto="{{ section.settings.autoplay }}" aria-roledescription="carousel" aria-label="Featured">
+  <div class="hs-track">
+  {%- for block in section.blocks -%}
+  {%- if block.type == 'scene' -%}
+<div class="hs-slide hero" data-hero data-slide data-duration="{{ block.settings.duration }}" style="--hero-a:{{ block.settings.color_top }};--hero-b:{{ block.settings.color_mid }};--hero-c:{{ block.settings.color_bottom }};--hero-text:{{ block.settings.text_color }}" {{ block.shopify_attributes }}>
+  <div class="hero-bg" aria-hidden="true">
+    <span class="beam b1"></span><span class="beam b2"></span>
+    <svg class="leaves l1" viewBox="0 0 300 400"><g><path d="M150 400C140 300 120 220 40 120 90 130 130 170 150 230 150 160 140 90 110 20 170 70 190 160 160 280 200 200 250 150 290 140 250 230 190 300 150 400Z"/><path d="M150 400C170 330 150 250 90 190 60 240 90 330 150 400Z"/></g></svg>
+    <svg class="leaves l2" viewBox="0 0 300 400"><g><path d="M150 400C160 300 180 220 260 120 210 130 170 170 150 230 150 160 160 90 190 20 130 70 110 160 140 280 100 200 50 150 10 140 50 230 110 300 150 400Z"/></g></svg>
+    <i class="dust" style="--x:12%;--d:14s;--s:3px;--t:0s"></i><i class="dust" style="--x:26%;--d:19s;--s:2px;--t:-6s"></i><i class="dust" style="--x:41%;--d:16s;--s:4px;--t:-3s"></i><i class="dust" style="--x:58%;--d:21s;--s:2px;--t:-11s"></i><i class="dust" style="--x:72%;--d:15s;--s:3px;--t:-8s"></i><i class="dust" style="--x:88%;--d:18s;--s:2px;--t:-2s"></i>
+  </div>
+  <div class="hero-copy">
+    <h1>{{ block.settings.headline | escape }}</h1>
+    {% if block.settings.subline != blank %}<p class="hero-sub">{{ block.settings.subline | escape }}</p>{% endif %}
+    {% if block.settings.cta_label != blank %}<a class="btn-line light" href="{{ block.settings.cta_link | default: routes.all_products_collection_url }}">{{ block.settings.cta_label | escape }}</a>{% endif %}
+  </div>
+  <div class="hero-stage" data-hero-stage>
+    {% render 'fx' %}<div class="podium" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="hero-row" data-hero-row aria-label="The ECLAT collection">
+      {%- assign order = 'peptide,hydrating,serum,gel,glycolic' | split: ',' -%}
+      {%- for k in order -%}
+        {%- assign file = 'eclat-' | append: k | append: '.webp' -%}
+        <a class="hl" href="{{ routes.all_products_collection_url }}" data-kind="{{ k }}" data-img="{{ file | asset_url }}" data-i="{{ forloop.index0 }}" tabindex="{% if forloop.index0 == 2 %}0{% else %}-1{% endif %}" aria-label="{{ k | capitalize }}"><span class="hl-obj"></span><span class="hl-shadow"></span></a>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+  {%- else -%}
+  {%- assign art = block.settings.art -%}
+  <div class="hs-slide hs-img" data-slide data-duration="{{ block.settings.duration }}" style="--hero-text:{{ block.settings.text_color }};--hs-bg:{{ block.settings.bg_color }}" {{ block.shopify_attributes }}>
+    {%- if block.settings.image -%}
+      <picture>{% if block.settings.mobile_image %}<source media="(max-width:640px)" srcset="{{ block.settings.mobile_image | image_url: width: 900 }}">{% endif %}<img class="hs-bg" src="{{ block.settings.image | image_url: width: 2400 }}" alt="{{ block.settings.image.alt | escape }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"></picture>
+    {%- elsif art != 'none' -%}
+      <img class="hs-bg" src="{{ 'slide-' | append: art | append: '.jpg' | asset_url }}" alt="" loading="lazy" width="2000" height="1400">
+    {%- endif -%}
+    <div class="hero-copy">
+      {% if block.settings.heading != blank %}<h2 class="hs-h">{{ block.settings.heading | escape }}</h2>{% endif %}
+      {% if block.settings.subline != blank %}<p class="hero-sub">{{ block.settings.subline | escape }}</p>{% endif %}
+      {% if block.settings.cta_label != blank %}<a class="btn-line hs-btn" href="{{ block.settings.cta_link | default: routes.all_products_collection_url }}">{{ block.settings.cta_label | escape }}</a>{% endif %}
+    </div>
+  </div>
+  {%- endif -%}
+  {%- endfor -%}
+  </div>
+  {%- if section.blocks.size > 1 -%}
+  <button type="button" class="hs-arrow prev" data-prev aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="hs-arrow next" data-next aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="hs-dots" role="group" aria-label="Choose slide">
+    {%- for block in section.blocks -%}<button type="button" data-dot="{{ forloop.index0 }}" aria-label="Slide {{ forloop.index }}"></button>{%- endfor -%}
+  </div>
+  {%- endif -%}
+</section>
+{% schema %}
+{
+ "name": "Hero slider",
+ "settings": [
+  {
+   "type": "checkbox",
+   "id": "autoplay",
+   "label": "Change slides automatically",
+   "default": true
+  }
+ ],
+ "max_blocks": 8,
+ "blocks": [
+  {
+   "type": "scene",
+   "name": "Product scene (3D boxes)",
+   "limit": 1,
+   "settings": [
+    {
+     "type": "range",
+     "id": "duration",
+     "label": "Seconds on screen",
+     "min": 4,
+     "max": 15,
+     "step": 1,
+     "default": 8
+    },
+    {
+     "type": "text",
+     "id": "headline",
+     "label": "Headline",
+     "default": "Elegance begins with your skin"
+    },
+    {
+     "type": "text",
+     "id": "subline",
+     "label": "Line under the headline",
+     "default": "Luxury skin care"
+    },
+    {
+     "type": "text",
+     "id": "cta_label",
+     "label": "Button text",
+     "default": "Discover the collection"
+    },
+    {
+     "type": "url",
+     "id": "cta_link",
+     "label": "Button link"
+    },
+    {
+     "type": "color",
+     "id": "color_top",
+     "label": "Background top",
+     "default": "#ecdec8"
+    },
+    {
+     "type": "color",
+     "id": "color_mid",
+     "label": "Background middle",
+     "default": "#dcc4a0"
+    },
+    {
+     "type": "color",
+     "id": "color_bottom",
+     "label": "Background bottom",
+     "default": "#c29f74"
+    },
+    {
+     "type": "color",
+     "id": "text_color",
+     "label": "Text color",
+     "default": "#2a1d12"
+    }
+   ]
+  },
+  {
+   "type": "slide",
+   "name": "Image slide",
+   "settings": [
+    {
+     "type": "range",
+     "id": "duration",
+     "label": "Seconds on screen",
+     "min": 4,
+     "max": 15,
+     "step": 1,
+     "default": 6
+    },
+    {
+     "type": "image_picker",
+     "id": "image",
+     "label": "Image",
+     "info": "Wide image, about 2400 x 1400. Keep the top 40 percent calm, the text sits there."
+    },
+    {
+     "type": "image_picker",
+     "id": "mobile_image",
+     "label": "Phone image (optional)",
+     "info": "Tall image, about 900 x 1400."
+    },
+    {
+     "type": "select",
+     "id": "art",
+     "label": "Picture when no image is chosen",
+     "default": "1",
+     "options": [
+      {
+       "value": "1",
+       "label": "Ritual (3 products)"
+      },
+      {
+       "value": "2",
+       "label": "Serum"
+      },
+      {
+       "value": "none",
+       "label": "Plain color"
+      }
+     ]
+    },
+    {
+     "type": "color",
+     "id": "bg_color",
+     "label": "Background color",
+     "default": "#1b1410"
+    },
+    {
+     "type": "text",
+     "id": "heading",
+     "label": "Headline",
+     "default": "Cleanse. Tone. Treat."
+    },
+    {
+     "type": "text",
+     "id": "subline",
+     "label": "Line under the headline",
+     "default": "The ECLAT ritual"
+    },
+    {
+     "type": "text",
+     "id": "cta_label",
+     "label": "Button text",
+     "default": "Shop the ritual"
+    },
+    {
+     "type": "url",
+     "id": "cta_link",
+     "label": "Button link"
+    },
+    {
+     "type": "color",
+     "id": "text_color",
+     "label": "Text color",
+     "default": "#f4ede2"
+    }
+   ]
+  }
+ ],
+ "presets": [
+  {
+   "name": "Hero slider",
+   "blocks": [
+    {
+     "type": "scene"
+    },
+    {
+     "type": "slide"
+    }
+   ]
+  }
+ ]
+}
+{% endschema %}

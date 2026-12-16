@@ -1,0 +1,311 @@
+{%- capture kind %}{% render 'product-kind', product: product %}{% endcapture -%}
+{%- assign kind = kind | strip -%}
+{%- assign v = product.selected_or_first_available_variant -%}
+{%- case kind -%}
+  {%- when 'gel' -%}
+    {%- assign d_who = "For oily and blemish-prone skin" -%}
+    {%- assign d_key = "Salicylic acid, Niacinamide, Centella asiatica" -%}
+    {%- assign d_desc = "Clear the pores. Respect the barrier. A cooling gel that turns into a purifying micro-foam. It dissolves excess oil, decongests pores and prevents that tight feeling, for a smoother, clearer, visibly balanced complexion." -%}
+    {%- capture d_how -%}
+Salicylic acid: An oil-soluble BHA that clears pore congestion, targets breakout-prone areas and smooths skin texture.
+Niacinamide: Balances oil production while reinforcing the skin barrier for greater resilience.
+Centella asiatica: Calms redness and helps skin recover after blemishes.
+    {%- endcapture -%}
+    {%- capture d_use -%}
+Massage a small amount onto damp skin in gentle circular motions, focusing on the T-zone and congested areas. Rinse thoroughly with lukewarm water. Use morning and evening.
+    {%- endcapture -%}
+    {%- capture d_full -%}
+Salicylic Acid, Niacinamide, Centella Asiatica Extract, Camellia Sinensis (Green Tea) Leaf Extract, Panthenol (Pro-Vitamin B5), Aloe Barbadensis Leaf Juice, Glycerin, Propylene Glycol, Cocamidopropyl Betaine, Decyl Glucoside, PEG-6 Caprylic/Capric Glycerides, Aqua (Water), Citric Acid, Xanthan Gum, Tetrasodium EDTA, Phenoxyethanol
+    {%- endcapture -%}
+  {%- when 'hydrating' -%}
+    {%- assign d_who = "For normal, dry and sensitive skin" -%}
+    {%- assign d_key = "Glycerin, Panthenol (B5), Niacinamide" -%}
+    {%- assign d_desc = "Tough on impurities, effortless on sensitive skin. A gentle cream-to-foam cleanser that removes daily buildup while locking in hydration and strengthening your skin barrier. It cleanses without stripping, so skin feels fresh, hydrated and comfortably balanced." -%}
+    {%- capture d_how -%}
+Glycerin: A humectant that binds water to the skin and prevents moisture loss, for hydration that lasts all day.
+Panthenol (Pro-Vitamin B5): Calms irritation on contact while replenishing moisture to ease dryness and sensitivity.
+Niacinamide: Reinforces the natural moisture barrier and builds long-term skin resilience.
+    {%- endcapture -%}
+    {%- capture d_use -%}
+Massage a small amount onto damp skin in gentle circular motions, then rinse thoroughly with lukewarm water. Use morning and night as the first step of your skincare routine.
+    {%- endcapture -%}
+    {%- capture d_full -%}
+Barrier-supporting and soothing: Panthenol (Pro-Vitamin B5), Niacinamide, Allantoin
+Hydration: Glycerin, Simmondsia Chinensis (Jojoba) Seed Oil
+Gentle cream-to-foam cleansers: Cocamidopropyl Betaine, Polysorbate 20
+Texture, emulsifiers and pH balance: Aqua (Water), PEG-40 Stearate, Cetearyl Alcohol, Emulsifying Wax NF, Xanthan Gum, Potassium Phosphate, Disodium EDTA
+Preservative system: Phenoxyethanol, Ethylhexylglycerin
+    {%- endcapture -%}
+  {%- when 'serum' -%}
+    {%- assign d_who = "For dark spots, uneven tone and dullness" -%}
+    {%- assign d_key = "Glutathione, Vitamin C" -%}
+    {%- assign d_desc = "Glutathione and stabilized vitamin C work together to visibly fade dark spots, uneven tone and post-blemish marks, without irritation or heavy residue. A fast-absorbing daily treatment that defends skin against environmental dullness and restores a luminous, glass-skin glow. 30 ml." -%}
+    {%- capture d_how -%}
+Glutathione: A master antioxidant that targets hyperpigmentation, neutralizes free-radical stress and promotes a clearer, more even complexion.
+Vitamin C: Brightens dull skin tone, fades sun spots and post-acne marks, and supports firmer-looking skin.
+Hydrating and soothing base: Humectants keep the moisture barrier comfortable and cushioned, so the brightening actives work without dryness or stinging.
+    {%- endcapture -%}
+    {%- capture d_use -%}
+Apply 2 to 3 drops onto clean, toned skin, morning and evening. Press gently into face and neck until fully absorbed. Follow with moisturizer. Always apply broad-spectrum SPF 30+ every morning to protect results and prevent new dark spots.
+    {%- endcapture -%}
+    {%- capture d_full -%}
+Glutathione, Vitamin C, and a hydrating and soothing humectant base.
+    {%- endcapture -%}
+  {%- when 'glycolic' -%}
+    {%- assign d_who = "For all skin types except ultra-sensitive" -%}
+    {%- assign d_key = "Glycolic acid 7%, Centella asiatica (cica), Colloidal oatmeal" -%}
+    {%- assign d_desc = "A toner that pairs 7% glycolic acid with cica and colloidal oatmeal to resurface dull texture without stripping your skin. It gently dissolves dead skin cells while calming irritation and locking in moisture, for a visibly smoother, brighter and more balanced complexion. Your head-to-toe skin solution: use it to fade dark spots and acne scars, clear scalp buildup, soften rough heels, and prevent ingrown hairs and razor bumps." -%}
+    {%- capture d_how -%}
+Glycolic acid: Dissolves dull surface cells to visibly smooth texture and boost luminosity.
+Centella asiatica (cica): Soothes skin and reinforces your moisture barrier as it renews.
+Colloidal oatmeal: Hydrates and comforts dry, stressed skin to keep it calm and balanced.
+    {%- endcapture -%}
+    {%- capture d_use -%}
+Face and neck: Swipe across clean skin with a cotton pad, avoiding the eyes. Follow with moisturizer, and always finish with SPF in the morning.
+Knuckles, knees, elbows and underarms: Smooth onto clean skin once a day and let it absorb. No rinsing needed.
+Scalp: Apply to a dry scalp, leave for 5 to 10 minutes, then wash out with shampoo. Repeat 1 to 2 times a week.
+    {%- endcapture -%}
+    {%- capture d_full -%}
+Resurfacing and pH balance: Glycolic Acid, Citric Acid
+Soothing and barrier comfort: Centella Asiatica Extract, Colloidal Oatmeal, Allantoin, Rosa Damascena Flower Water, Aloe Barbadensis Leaf Juice
+Moisture and humectants: Propanediol, Glycerin, Propylene Glycol, Hexylene Glycol
+Solubilizer, viscosity and preservative system: Polysorbate 20, Sodium Chloride, 1,2-Hexanediol, Caprylyl Glycol, Potassium Sorbate, Sodium Benzoate, Phenoxyethanol
+    {%- endcapture -%}
+  {%- when 'peptide' -%}
+    {%- assign d_who = "For all skin types, even sensitive" -%}
+    {%- assign d_key = "Peptides, Niacinamide, Hyaluronic acid" -%}
+    {%- assign d_desc = "Deep hydration and an instant, lit-from-within glow, while visibly tightening pores for a refined, glassy texture. Refresh, calm and prep your skin in one step. This cool, silky toner glides on effortlessly and soothes irritation on contact. Peptides help skin hold on to moisture, while milk proteins form a nourishing barrier that locks in hydration, leaving your complexion soft, plump and revitalized." -%}
+    {%- capture d_how -%}
+Pearl complex: Instantly brightens and firms.
+Peptides: Support firmer, smoother-looking skin.
+Niacinamide: Balances oil, smooths texture and refines pores.
+Panthenol: Deeply hydrates and improves suppleness.
+Bearberry extract: Fades dark spots and evens skin tone.
+Coenzyme Q10: Protects firmness and elasticity.
+Hyaluronic acid: Provides up to 24 hours of continuous hydration.
+Witch hazel: Reduces inflammation, tightens pores and controls shine.
+    {%- endcapture -%}
+    {%- capture d_use -%}
+Step 1: Pour a small amount into your palms.
+Step 2: Press gently into your skin and let it sink in.
+Step 3: Use one layer if you are oily, or two if you are dry to combination. Then lock it in with your moisturizer.
+    {%- endcapture -%}
+    {%- capture d_full -%}
+Peptides and firming actives: Palmitoyl Tetrapeptide-7, Ubiquinone (Coenzyme Q10), Hydrolyzed Pearl
+Brightening and tone-evening: Niacinamide, Glycyrrhiza Glabra (Licorice) Root Extract, Arctostaphylos Uva-Ursi (Bearberry) Leaf Extract
+Deep hydration and moisture barrier: Hyaluronic Acid, Glycerin, Propanediol, Hydrolyzed Viola Tricolor Extract, Argania Spinosa (Argan) Kernel Oil, Butyrospermum Parkii (Shea) Butter
+Soothing and pore-refining botanicals: Aloe Barbadensis Leaf Juice, Hamamelis Virginiana (Witch Hazel) Leaf Extract, Punica Granatum (Pomegranate) Fruit Extract, Rosa Damascena Flower Extract, Allantoin, Tocopherol (Vitamin E)
+Base, texture and stabilizers: Aqua (Water), C12-15 Alkyl Benzoate, Cetyl Alcohol, Xanthan Gum, Disodium EDTA, Citric Acid, Phenoxyethanol
+    {%- endcapture -%}
+{%- endcase -%}
+{%- assign who = product.metafields.custom.skin_type.value | default: d_who -%}
+{%- assign key = product.metafields.custom.key_ingredients.value | default: d_key -%}
+{%- assign use = product.metafields.custom.how_to_use.value | default: d_use -%}
+{%- assign full = product.metafields.custom.full_ingredients.value | default: d_full -%}
+{%- assign how = product.metafields.custom.how_it_works.value | default: d_how -%}
+<div class="pdp{% if kind != blank %} k-{{ kind }}{% endif %}">
+  <div class="pdp-media">
+    <div class="pdp-frame">{% if section.settings.show_fx %}{% render 'fx' %}{% endif %}
+      <div class="pdp-stage">
+        {% if kind != blank %}
+          {%- assign file = 'eclat-' | append: kind | append: '.webp' -%}
+          <div class="viewer slide on" data-kind="{{ kind }}" data-img="{{ file | asset_url }}" tabindex="0" aria-label="3D view. Use left and right arrow keys to rotate."><div class="viewer-obj"></div></div>
+        {% endif %}
+        {%- assign si = 0 -%}
+        {%- for m in product.media -%}
+          {%- if m.media_type == 'image' -%}
+            <img class="slide{% if kind == blank and si == 0 %} on{% endif %}" src="{{ m | image_url: width: 1200 }}" alt="{{ m.alt | default: product.title | escape }}">
+            {%- assign si = si | plus: 1 -%}
+          {%- elsif m.media_type == 'video' -%}
+            <div class="slide vslide{% if kind == blank and si == 0 %} on{% endif %}"><video controls playsinline preload="metadata" poster="{{ m.preview_image | image_url: width: 1200 }}" data-gallery-video>{%- for src in m.sources -%}<source src="{{ src.url }}" type="{{ src.mime_type }}">{%- endfor -%}</video></div>
+            {%- assign si = si | plus: 1 -%}
+          {%- elsif m.media_type == 'external_video' -%}
+            <div class="slide vslide{% if kind == blank and si == 0 %} on{% endif %}"><iframe src="{{ m | external_video_url }}" title="{{ product.title | escape }} video" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+            {%- assign si = si | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {% if kind == blank and si == 0 %}<span class="card-empty slide on">E</span>{% endif %}
+      </div>
+      {% if kind != blank %}<p class="drag-hint">{{ section.settings.drag_hint | escape }}</p>{% endif %}
+    </div>
+    <div class="thumbs">
+      {% if kind != blank %}
+        <button type="button" data-slide="0" data-mode="box" aria-pressed="true">3D box</button>
+        <button type="button" data-slide="0" data-mode="bottle" aria-pressed="false">3D bottle</button>
+      {% endif %}
+      {%- assign ti = 0 -%}
+      {%- for m in product.media -%}
+        {%- if m.media_type == 'image' or m.media_type == 'video' or m.media_type == 'external_video' -%}
+        <button type="button" class="pic{% if m.media_type != 'image' %} is-video{% endif %}" data-slide="{% if kind != blank %}{{ ti | plus: 1 }}{% else %}{{ ti }}{% endif %}" aria-label="{% if m.media_type == 'image' %}Photo{% else %}Video{% endif %} {{ forloop.index }}"><img src="{{ m.preview_image | image_url: width: 160 }}" alt="">{% if m.media_type != 'image' %}<span class="play" aria-hidden="true"></span>{% endif %}</button>
+        {%- assign ti = ti | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+  <div class="pdp-info">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><a href="{{ routes.all_products_collection_url }}">Catalog</a>{% if product.type != blank %}<span aria-hidden="true">/</span><span>{{ product.type | escape }}</span>{% endif %}</nav>
+    <h1>{{ product.title }}</h1>
+    {% if who != blank %}<p class="who"><span>{{ who | escape }}</span></p>{% endif %}
+    <p class="pdp-price"><span data-price>{{ v.price | money }}</span> <s data-compare>{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money }}{% endif %}</s></p>
+    {% if key != blank %}
+      {% assign keys = key | split: ', ' %}
+      <ul class="keys" aria-label="Key ingredients">{% for k in keys %}<li style="--i:{{ forloop.index }}">{{ k | escape }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% form 'product', product, class: 'buy' %}
+      {% unless product.has_only_default_variant %}
+        <fieldset class="variants"><legend>{{ section.settings.variant_label | escape }}</legend>
+          {% for variant in product.variants %}
+            <label><input type="radio" name="id" value="{{ variant.id }}" data-price="{{ variant.price | money | strip_html }}" data-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | strip_html }}{% endif %}" data-available="{{ variant.available }}"{% if variant.id == v.id %} checked{% endif %}><span>{{ variant.title }}</span></label>
+          {% endfor %}
+        </fieldset>
+      {% else %}
+        <input type="hidden" name="id" value="{{ v.id }}">
+      {% endunless %}
+      <div class="buy-row">
+        <div class="qty-step">
+          <button type="button" data-step="-1" aria-label="Fewer">&minus;</button>
+          <label class="vh" for="qty">Quantity</label>
+          <input id="qty" type="number" name="quantity" value="1" min="1" inputmode="numeric">
+          <button type="button" data-step="1" aria-label="More">+</button>
+        </div>
+        <button type="submit" class="btn wide add" data-label="{{ settings.label_add | escape }}" data-sold="{{ settings.label_soldout | escape }}" data-submit{% unless v.available %} disabled{% endunless %}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 016 0v2"/></svg>
+          <span>{% if v.available %}{{ settings.label_add | default: 'Add to cart' | escape }}{% else %}{{ settings.label_soldout | default: 'Sold out' | escape }}{% endif %}</span>
+        </button>
+      </div>
+      <p class="form-msg" role="status"></p>
+      {{ form | payment_button }}
+    {% endform %}
+    {% if how != blank %}<details open><summary>{{ section.settings.how_heading | escape }}</summary><div>{% render 'facts', text: how %}</div></details>{% endif %}
+    {% if use != blank %}<details><summary>{{ section.settings.use_heading | escape }}</summary><div>{% render 'facts', text: use %}</div></details>{% endif %}
+    {% if full != blank %}<details><summary>{{ section.settings.ingredients_heading | escape }}</summary><div>{% render 'facts', text: full %}</div></details>{% endif %}
+    {% if section.settings.safety_text != blank %}<details><summary>{{ section.settings.safety_heading | escape }}</summary><div>{{ section.settings.safety_text | escape }}</div></details>{% endif %}
+    {% for block in section.blocks %}{% if block.type == '@app' %}{% render block %}{% endif %}{% endfor %}
+  </div>
+</div>
+{%- assign reels = product.metafields.custom.reels.value -%}
+{%- assign vcount = 0 -%}
+{%- for m in reels -%}{%- if m.media_type == 'video' or m.media_type == 'external_video' -%}{%- assign vcount = vcount | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- if vcount > 0 or request.design_mode -%}
+<section class="sec pdp-reels">
+  <header class="sec-head"><h2>{{ section.settings.reels_heading | escape }}</h2></header>
+  {%- if vcount == 0 -%}<p class="sample-note">No reels for this product yet. In Shopify admin open the product, scroll to Metafields, and add videos to "Reels". (One-time setup: see the setup guide.) Videos added under Media appear in the photo gallery instead. Visitors do not see this note.</p>{%- endif -%}
+  <div class="rail-wrap">
+    <div class="rail reel" data-rail tabindex="0" aria-label="Videos">
+      {%- for m in reels -%}
+        {%- if m.media_type == 'video' -%}
+          <div class="vcard"><div class="vc-media">
+            <video muted loop playsinline preload="metadata" data-reel poster="{{ m.preview_image | image_url: width: 600 }}">{%- for src in m.sources -%}<source src="{{ src.url }}" type="{{ src.mime_type }}">{%- endfor -%}</video>
+            <button type="button" class="vc-sound" data-sound aria-label="Turn sound on" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 9c1.500 1.800 1.500 4.200 0 6M18.500 6.500c3 3.200 3 7.800 0 11"/><path class="off" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+          </div></div>
+        {%- elsif m.media_type == 'external_video' -%}
+          <div class="vcard"><div class="vc-media"><iframe src="{{ m | external_video_url }}" title="{{ product.title | escape }} video" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div></div>
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if vcount == 0 -%}{%- for i in (1..3) -%}<div class="vcard is-sample"><div class="vc-media"><span>Video {{ i }}</span></div></div>{%- endfor -%}{%- endif -%}
+    </div>
+    <button type="button" class="rail-btn prev" data-rail-prev aria-label="Previous videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="rail-btn next" data-rail-next aria-label="Next videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</section>
+{%- endif -%}
+<section class="pdp-desc">
+  <h2>{{ section.settings.desc_heading | escape }}</h2>
+  <div class="rte desc">
+    {% if product.description != blank %}{{ product.description }}{% else %}<p>{{ d_desc }}</p>{% endif %}
+  </div>
+</section>
+<div class="sticky-buy" aria-hidden="true">
+  <div><b>{{ product.title }}</b><span data-price>{{ v.price | money }}</span></div>
+  <button type="button" class="btn" data-sticky tabindex="-1">{{ settings.label_add | default: 'Add to cart' | escape }}</button>
+</div>
+<section class="sec sec-more">
+  <header class="sec-head"><h2>{{ section.settings.related_heading | escape }}</h2></header>
+  <div class="grid">
+    {% assign shown = 0 %}
+    {% for other in collections.all.products %}
+      {% if other.id != product.id and shown < 4 %}
+        {% render 'product-card', product: other %}
+        {% assign shown = shown | plus: 1 %}
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+{% schema %}
+{
+ "name": "Product page",
+ "settings": [
+  {
+   "type": "checkbox",
+   "id": "show_fx",
+   "label": "Show gold circles and stars behind the 3D product",
+   "default": false
+  },
+  {
+   "type": "text",
+   "id": "drag_hint",
+   "label": "3D hint under the product",
+   "default": "Drag to turn it around"
+  },
+  {
+   "type": "text",
+   "id": "variant_label",
+   "label": "Option heading",
+   "default": "Choose an option"
+  },
+  {
+   "type": "text",
+   "id": "how_heading",
+   "label": "Accordion 1 heading",
+   "default": "How it works"
+  },
+  {
+   "type": "text",
+   "id": "use_heading",
+   "label": "Accordion 2 heading",
+   "default": "How to use"
+  },
+  {
+   "type": "text",
+   "id": "ingredients_heading",
+   "label": "Accordion 3 heading",
+   "default": "Ingredients"
+  },
+  {
+   "type": "text",
+   "id": "safety_heading",
+   "label": "Accordion 4 heading",
+   "default": "Safety"
+  },
+  {
+   "type": "textarea",
+   "id": "safety_text",
+   "label": "Safety text (empty hides it)",
+   "default": "For external use only. Avoid contact with eyes. If irritation occurs, stop using it. Keep out of reach of children."
+  },
+  {
+   "type": "text",
+   "id": "desc_heading",
+   "label": "Description heading",
+   "default": "Description"
+  },
+  {
+   "type": "text",
+   "id": "related_heading",
+   "label": "'You may also like' heading",
+   "default": "You may also like"
+  },
+  {
+   "type": "text",
+   "id": "reels_heading",
+   "label": "Videos heading",
+   "default": "See it in action"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "@app"
+  }
+ ]
+}
+{% endschema %}

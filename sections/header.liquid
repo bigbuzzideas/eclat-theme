@@ -1,0 +1,49 @@
+{% if section.settings.announcement != blank %}
+<div class="announce"><div class="announce-track">
+  {% for i in (1..6) %}<span{% unless forloop.first %} aria-hidden="true"{% endunless %}>{{ section.settings.announcement | escape }}</span>{% endfor %}
+</div></div>
+{% endif %}
+<header class="site-head">
+  <button type="button" class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <a class="brand" href="{{ routes.root_url }}">
+    {% if section.settings.logo %}
+      <img src="{{ section.settings.logo | image_url: width: 360 }}" alt="{{ shop.name | escape }}">
+    {% else %}
+      {% render 'logo-mark' %}
+    {% endif %}
+  </a>
+  <nav class="menu" aria-label="Main">
+    {% for link in linklists[section.settings.menu].links %}
+      <a href="{{ link.url }}" style="--i:{{ forloop.index }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+    {% endfor %}
+  </nav>
+  <div class="head-tools">
+    <a href="{{ routes.search_url }}" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></a>
+    {% if shop.customer_accounts_enabled %}<a class="acc" href="{{ routes.account_url }}" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg></a>{% endif %}
+    <a href="{{ routes.cart_url }}" class="cart-open" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 016 0v2"/></svg><span class="count">{{ cart.item_count }}</span></a>
+  </div>
+</header>
+{% schema %}
+{
+ "name": "Header",
+ "settings": [
+  {
+   "type": "image_picker",
+   "id": "logo",
+   "label": "Logo (optional)"
+  },
+  {
+   "type": "link_list",
+   "id": "menu",
+   "label": "Menu",
+   "default": "main-menu"
+  },
+  {
+   "type": "text",
+   "id": "announcement",
+   "label": "Moving announcement",
+   "default": "Halal and GMP certified skincare"
+  }
+ ]
+}
+{% endschema %}

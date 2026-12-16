@@ -1,0 +1,17 @@
+<div class="banner"><h1>{{ page.title }}</h1></div>
+<div class="wrap narrow">
+  <div class="rte">{{ page.content }}</div>
+  {% if page.handle == 'contact' %}
+    {% form 'contact', class: 'contact' %}
+      {% if form.posted_successfully? %}<p role="status">{{ section.settings.success | escape }}</p>{% endif %}
+      {{ form.errors | default_errors }}
+      <label>{{ section.settings.name_label | escape }}<input type="text" name="contact[name]" autocomplete="name"></label>
+      <label>{{ section.settings.email_label | escape }}<input type="email" name="contact[email]" required autocomplete="email"></label>
+      <label>{{ section.settings.message_label | escape }}<textarea name="contact[body]" rows="4" required></textarea></label>
+      <button class="btn-line" type="submit">{{ section.settings.button_label | escape }}</button>
+    {% endform %}
+  {% endif %}
+</div>
+{% schema %}
+{"name": "Page", "settings": [{"type":"header","content":"Contact form (page with handle contact)"},{"type":"text","id":"name_label","label":"Name label","default":"Name"},{"type":"text","id":"email_label","label":"Email label","default":"Email"},{"type":"text","id":"message_label","label":"Message label","default":"Message"},{"type":"text","id":"button_label","label":"Button text","default":"Send message"},{"type":"text","id":"success","label":"Thank-you message","default":"Thanks, your message has been sent."}]}
+{% endschema %}

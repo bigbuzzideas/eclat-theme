@@ -1,0 +1,88 @@
+{%- assign n = 0 -%}{%- assign sum = 0 -%}
+{%- for r in shop.metaobjects.review.values -%}
+  {%- if r.product.value.id == product.id -%}{%- assign n = n | plus: 1 -%}{%- assign sum = sum | plus: r.rating.value -%}{%- endif -%}
+{%- endfor -%}
+{%- assign avg = 0 -%}{%- if n > 0 -%}{%- assign avg = sum | times: 1.0 | divided_by: n | round: 1 -%}{%- endif -%}
+{%- assign thanks = false -%}
+{%- if request.design_mode == false and form.posted_successfully? -%}{%- assign thanks = true -%}{%- endif -%}
+<section class="sec sec-reviews-pdp" id="reviews" data-reviews>
+  <header class="sec-head"><h2>{{ section.settings.heading | escape }}</h2></header>
+  <div class="rv-bar">
+    <div class="rv-sum">
+      {%- if n > 0 -%}{% render 'stars', rating: avg %}<span>{{ avg }} &middot; {{ n }} {% if n == 1 %}review{% else %}reviews{% endif %}</span>{%- else -%}<span>No reviews yet. Be the first to share yours.</span>{%- endif -%}
+    </div>
+    <button type="button" class="btn ghost" data-rv-open>{{ section.settings.button_label | escape }}</button>
+  </div>
+  {%- if n > 0 -%}
+  <div class="rv-list">
+    {%- for r in shop.metaobjects.review.values -%}
+      {%- if r.product.value.id == product.id -%}
+      <article class="rv-card">
+        <p class="rv-name"><b>{{ r.name | escape }}</b>{% if r.verified.value %}<span class="rv-ver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Verified</span>{% endif %}</p>
+        {% if r.date.value != blank %}<p class="rv-date">{{ r.date.value | date: '%m/%d/%Y' }}</p>{% endif %}
+        {% render 'stars', rating: r.rating.value %}
+        <p class="rv-text">{{ r.text.value | escape | newline_to_br }}</p>
+        {% if r.photo.value %}<img class="rv-photo" src="{{ r.photo.value | image_url: width: 240 }}" alt="" loading="lazy">{% endif %}
+      </article>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  {%- elsif request.design_mode -%}
+  <p class="sample-note">No approved reviews for this product yet. Reviews appear here when you publish a Review entry for this product (see the setup guide). Visitors do not see this note.</p>
+  {%- endif -%}
+
+  <div class="rv-modal" data-rv-modal hidden role="dialog" aria-modal="true" aria-labelledby="rv-title"{% if thanks %} data-open-thanks{% endif %}>
+    <div class="rv-panel">
+      <button type="button" class="rv-x" data-rv-close aria-label="Close">{% render 'icon', name: 'close' %}</button>
+      {%- form 'contact', id: 'review-form', class: 'rv-form' -%}
+        <input type="hidden" name="contact[name]" data-f-name>
+        <textarea name="contact[body]" hidden data-f-body></textarea>
+        <input type="hidden" name="return_to" value="{{ product.url }}#reviews">
+        <div class="rv-step" data-step="1">
+          <h3 id="rv-title">How would you rate this item?</h3>
+          <div class="rv-pick" role="radiogroup" aria-label="Rating">
+            {%- for i in (1..5) -%}<button type="button" role="radio" aria-checked="false" aria-label="{{ i }} star{% if i > 1 %}s{% endif %}" data-star="{{ i }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200l2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 17l-5.400 2.900 1.100-6.100L3.200 9.600l6.100-.8z"/></svg></button>{%- endfor -%}
+          </div>
+          <p class="rv-ends"><span>Dislike it</span><span>Love it!</span></p>
+        </div>
+        <div class="rv-step" data-step="2" hidden>
+          <h3>Tell us more!</h3>
+          <label class="vh" for="rv-text">Your review</label>
+          <textarea id="rv-text" rows="7" placeholder="How was it? What did you like or dislike?" data-f-text></textarea>
+          <label class="rv-lbl" for="rv-media">Link to a photo or video (optional)</label>
+          <input id="rv-media" type="url" placeholder="https://" data-f-media>
+        </div>
+        <div class="rv-step" data-step="3" hidden>
+          <h3>About you</h3>
+          <div class="rv-row">
+            <label>First name <i>*</i><input type="text" autocomplete="given-name" data-f-first></label>
+            <label>Last name<input type="text" autocomplete="family-name" data-f-last></label>
+          </div>
+          <label>Email <i>*</i><input type="email" name="contact[email]" autocomplete="email" data-f-email></label>
+          <p class="rv-terms">By submitting, I acknowledge the <a href="{{ routes.root_url }}policies/terms-of-service" target="_blank" rel="noopener">Terms of Service</a> and <a href="{{ routes.root_url }}policies/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> and that my review will be publicly posted once approved.</p>
+        </div>
+        <div class="rv-step" data-step="4" hidden>
+          <h3>Thank you!</h3>
+          <p class="rv-thanks">Your review was sent. It will appear on this page after we approve it.</p>
+          <button type="button" class="btn ghost" data-rv-close>Close</button>
+        </div>
+        <div class="rv-nav" data-nav>
+          <button type="button" class="rv-back" data-back>Back</button>
+          <span class="rv-prog"><i></i><i></i><i></i></span>
+          <button type="button" class="btn ghost rv-next" data-next disabled>Next</button>
+          <button type="submit" class="btn ghost rv-done" data-done hidden disabled>Done</button>
+        </div>
+        <p class="form-msg" role="alert" data-rv-msg></p>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+ "name": "Product reviews",
+ "settings": [
+  {"type": "text", "id": "heading", "label": "Heading", "default": "Customer reviews"},
+  {"type": "text", "id": "button_label", "label": "Write-a-review button", "default": "Write a review"}
+ ]
+}
+{% endschema %}

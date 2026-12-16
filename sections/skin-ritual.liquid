@@ -1,0 +1,163 @@
+<section class="sec sec-ritual" data-ritual data-l-cleanse="{{ section.settings.label_cleanse | escape }}" data-l-tone="{{ section.settings.label_tone | escape }}" data-l-treat="{{ section.settings.label_treat | escape }}" data-l-step="{{ section.settings.label_step | escape }}">
+  <header class="sec-head reveal">
+    <h2>{{ section.settings.heading | escape }}</h2>
+    {% if section.settings.sub != blank %}<p>{{ section.settings.sub | escape }}</p>{% endif %}
+  </header>
+  {%- if section.blocks.size > 0 -%}
+  <div class="tabs reveal" role="tablist" aria-label="Skin type">
+    {%- for block in section.blocks -%}
+      <button type="button" role="tab" id="rt-{{ block.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="rp-{{ block.id }}" data-tab="{{ forloop.index0 }}" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</button>
+    {%- endfor -%}
+  </div>
+  {%- for block in section.blocks -%}
+    {%- assign kinds = block.settings.step_1 | append: ',' | append: block.settings.step_2 | append: ',' | append: block.settings.step_3 | split: ',' -%}
+    <div class="ritual-panel" role="tabpanel" id="rp-{{ block.id }}" aria-labelledby="rt-{{ block.id }}" data-panel="{{ forloop.index0 }}" data-kinds="{{ kinds | join: ',' }}"{% unless forloop.first %} hidden{% endunless %}>
+      <ol class="steps">
+        {%- for k in kinds -%}
+          {%- if k != 'none' -%}
+          <li class="step" data-kind="{{ k }}" data-img="{{ 'eclat-' | append: k | append: '.webp' | asset_url }}">
+            <span class="step-fx">{% render 'fx' %}<span class="step-obj" aria-hidden="true"></span></span>
+            <p class="step-name"></p>
+            <a class="step-title" href="{{ routes.all_products_collection_url }}"></a>
+            <p class="step-price"></p>
+          </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ol>
+      {% if block.settings.note != blank %}<p class="ritual-note">{{ block.settings.note | escape }}</p>{% endif %}
+      <div class="ritual-cta"><button type="button" class="btn-line" data-add-ritual>{{ section.settings.button_label | escape }}</button><p class="form-msg" role="status"></p></div>
+    </div>
+  {%- endfor -%}
+  {%- endif -%}
+</section>
+{% schema %}
+{
+ "name": "Skin ritual",
+ "settings": [
+  {
+   "type": "text",
+   "id": "heading",
+   "label": "Heading",
+   "default": "The ECLAT Skin Ritual"
+  },
+  {
+   "type": "text",
+   "id": "sub",
+   "label": "Short line",
+   "default": "Cleanse, tone, treat. Choose the routine that fits your skin."
+  },
+  {
+   "type": "text",
+   "id": "button_label",
+   "label": "Add-to-cart button text",
+   "default": "Add this ritual to cart"
+  },
+  {
+   "type": "text",
+   "id": "label_step",
+   "label": "Word before step number",
+   "default": "Step"
+  },
+  {
+   "type": "text",
+   "id": "label_cleanse",
+   "label": "Cleanse label",
+   "default": "Cleanse"
+  },
+  {
+   "type": "text",
+   "id": "label_tone",
+   "label": "Tone label",
+   "default": "Tone"
+  },
+  {
+   "type": "text",
+   "id": "label_treat",
+   "label": "Treat label",
+   "default": "Treat"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "routine",
+   "name": "Routine",
+   "limit": 5,
+   "settings": [
+    {
+     "type": "text",
+     "id": "label",
+     "label": "Skin type",
+     "default": "Oily or blemish-prone"
+    },
+    {
+     "type": "select",
+     "id": "step_1",
+     "label": "Step 1, cleanse",
+     "default": "gel",
+     "options": [
+      {
+       "value": "gel",
+       "label": "Gel-to-Foam Face Cleanser"
+      },
+      {
+       "value": "hydrating",
+       "label": "Hydrating Face Cleanser"
+      },
+      {
+       "value": "none",
+       "label": "None"
+      }
+     ]
+    },
+    {
+     "type": "select",
+     "id": "step_2",
+     "label": "Step 2, tone",
+     "default": "glycolic",
+     "options": [
+      {
+       "value": "glycolic",
+       "label": "Daily Glow Glycolic Acid Toner"
+      },
+      {
+       "value": "peptide",
+       "label": "Milky Peptide Toner"
+      },
+      {
+       "value": "none",
+       "label": "None"
+      }
+     ]
+    },
+    {
+     "type": "select",
+     "id": "step_3",
+     "label": "Step 3, treat",
+     "default": "serum",
+     "options": [
+      {
+       "value": "serum",
+       "label": "Gluta Vitamin C Serum"
+      },
+      {
+       "value": "none",
+       "label": "None"
+      }
+     ]
+    },
+    {
+     "type": "textarea",
+     "id": "note",
+     "label": "Tip",
+     "default": "Start the toner 2 evenings a week, and wear SPF every morning."
+    }
+   ]
+  }
+ ],
+ "presets": [
+  {
+   "name": "Skin ritual"
+  }
+ ]
+}
+{% endschema %}
